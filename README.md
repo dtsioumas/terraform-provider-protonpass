@@ -4,7 +4,7 @@ Unofficial OpenTofu and Terraform provider for [Proton Pass](https://proton.me/p
 built on the official [`pass-cli`](https://protonpass.github.io/pass-cli/).
 It is not affiliated with or endorsed by Proton AG.
 
-> **Status: design.** No release yet. The [design](docs/design.md) states what
+> **Status: early development.** No release yet. The [design](docs/design.md) states what
 > the first release must do and the rules it keeps.
 
 ## Why another Proton Pass provider
@@ -58,8 +58,20 @@ ephemeral "protonpass_item_field" "token" {
 
 ## Development
 
-Requirements: Go 1.26 or later, `pass-cli` 2.x, OpenTofu 1.11 or later.
-The build, test and release commands arrive with the first code.
+Requirements: Go 1.26 or later, `pass-cli` 2.8 or later (below 3.0),
+OpenTofu 1.11 or later.
+
+```bash
+go vet ./...
+go test ./...
+go build -o terraform-provider-protonpass .
+```
+
+The unit tests replace `pass-cli` with the test binary itself, record every
+argv and stdin, and fail if a canary secret reaches argv or a diagnostic.
+
+Implemented so far: the provider (`cli_path`, `pass-cli` version check) and
+the `protonpass_vault` data source.
 
 ## License
 
