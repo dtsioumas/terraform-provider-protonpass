@@ -1,0 +1,6 @@
+/terraform-provider-protonpass
+/dist/
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
